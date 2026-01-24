@@ -1,0 +1,204 @@
+{
+  "project": "Xcel PFP CRM",
+  "figmaFile": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF",
+  "frames": {
+    "auth": {
+      "login": {
+        "name": "Login Page - Desktop",
+        "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1691&m=dev",
+        "frameId": "235-1691",
+        "notes": "Email + Password login form - Desktop version",
+        "extracted": true,
+        "extractedDate": "2025-01-24"
+      },
+      "forgotPassword": {
+        "name": "Forgot Password",
+        "link": "",
+        "frameId": "",
+        "notes": "Password reset flow"
+      }
+    },
+    "setup": {
+      "companySetup": {
+        "name": "Company Setup",
+        "link": "",
+        "frameId": "",
+        "notes": "Company details, logo upload, theme color"
+      },
+      "profileSetup": {
+        "name": "Profile Setup",
+        "link": "",
+        "frameId": "",
+        "notes": "User profile completion form"
+      }
+    },
+    "dashboard": {
+      "main": {
+        "name": "Dashboard",
+        "link": "",
+        "frameId": "",
+        "notes": "Main dashboard with KPI cards and widgets"
+      },
+      "superAdmin": {
+        "name": "Super Admin Dashboard",
+        "link": "",
+        "frameId": "",
+        "notes": "Super Admin specific dashboard view"
+      },
+      "admin": {
+        "name": "Admin Dashboard",
+        "link": "",
+        "frameId": "",
+        "notes": "Admin specific dashboard view"
+      },
+      "salesManager": {
+        "name": "Sales Manager Dashboard",
+        "link": "",
+        "frameId": "",
+        "notes": "Sales Manager specific dashboard view"
+      }
+    },
+    "team": {
+      "list": {
+        "name": "Team List",
+        "link": "",
+        "frameId": "",
+        "notes": "Team members table/list view"
+      },
+      "addMember": {
+        "name": "Add Team Member",
+        "link": "",
+        "frameId": "",
+        "notes": "Add new team member modal/form"
+      },
+      "editMember": {
+        "name": "Edit Team Member",
+        "link": "",
+        "frameId": "",
+        "notes": "Edit team member details"
+      }
+    },
+    "leads": {
+      "list": {
+        "name": "Leads List",
+        "link": "",
+        "frameId": "",
+        "notes": "Leads table (desktop) and card view (mobile)"
+      },
+      "addLead": {
+        "name": "Add Lead",
+        "link": "",
+        "frameId": "",
+        "notes": "Add new lead form"
+      },
+      "editLead": {
+        "name": "Edit Lead",
+        "link": "",
+        "frameId": "",
+        "notes": "Edit lead details"
+      },
+      "leadDetail": {
+        "name": "Lead Detail View",
+        "link": "",
+        "frameId": "",
+        "notes": "Individual lead detail page"
+      }
+    },
+    "components": {
+      "header": {
+        "name": "Header/Navigation",
+        "link": "",
+        "frameId": "",
+        "notes": "Top navigation bar with user menu"
+      },
+      "sidebar": {
+        "name": "Sidebar Navigation",
+        "link": "",
+        "frameId": "",
+        "notes": "Desktop sidebar menu"
+      },
+      "mobileMenu": {
+        "name": "Mobile Menu",
+        "link": "",
+        "frameId": "",
+        "notes": "Mobile hamburger menu"
+      },
+      "notificationBanner": {
+        "name": "Notification Banner",
+        "link": "",
+        "frameId": "",
+        "notes": "In-app notification banner"
+      },
+      "card": {
+        "name": "Card Component",
+        "link": "",
+        "frameId": "",
+        "notes": "Reusable card component"
+      },
+      "button": {
+        "name": "Button Styles",
+        "link": "",
+        "frameId": "",
+        "notes": "Primary, secondary, and other button variants"
+      },
+      "input": {
+        "name": "Input Fields",
+        "link": "",
+        "frameId": "",
+        "notes": "Form input field styles"
+      }
+    },
+    "layout": {
+      "desktop": {
+        "name": "Desktop Layout",
+        "link": "",
+        "frameId": "",
+        "notes": "1440px desktop layout"
+      },
+      "tablet": {
+        "name": "Tablet Layout",
+        "link": "",
+        "frameId": "",
+        "notes": "Tablet responsive layout"
+      },
+      "mobile": {
+        "name": "Mobile Layout",
+        "link": "",
+        "frameId": "",
+        "notes": "Mobile responsive layout"
+      }
+    }
+  },
+  "designTokens": {
+    "colors": {
+      "extracted": false,
+      "link": "",
+      "notes": "Color palette and theme colors"
+    },
+    "typography": {
+      "extracted": false,
+      "link": "",
+      "notes": "Font families, sizes, weights, line heights"
+    },
+    "spacing": {
+      "extracted": false,
+      "link": "",
+      "notes": "Spacing scale and padding/margin values"
+    },
+    "shadows": {
+      "extracted": false,
+      "link": "",
+      "notes": "Box shadow styles"
+    },
+    "borders": {
+      "extracted": false,
+      "link": "",
+      "notes": "Border radius and border styles"
+    }
+  },
+  "instructions": {
+    "howToAddLinks": "1. Open your Figma file\n2. Select the frame you want to link\n3. Click 'Share' button\n4. Copy the link\n5. Paste it in the 'link' field above\n6. Optionally add the frame ID from the URL",
+    "frameIdFormat": "Figma frame links look like: https://www.figma.com/file/FILE_ID/Page-Name?node-id=FRAME_ID\nCopy the FRAME_ID part to the 'frameId' field",
+    "extraction": "After adding links, use Figma MCP to extract design tokens (colors, typography, spacing) and update this file"
+  }
+}
