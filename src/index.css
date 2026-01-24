@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Talina Font */
+@font-face {
+  font-family: 'Talina';
+  src: url('/fonts/directory/Talina DEMO.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   body {
     @apply bg-gray-50 text-gray-900;

@@ -30,6 +30,7 @@ export default {
         'poppins': ['Poppins', 'sans-serif'],
         'sf-pro': ['SF Pro Display', 'system-ui', 'sans-serif'],
         'roboto': ['Roboto', 'sans-serif'],
+        'talina': ['Talina', 'sans-serif'],
       },
       boxShadow: {
         'figma-blue': '0px_4px_200px_0px_rgba(46,99,234,0.1)',

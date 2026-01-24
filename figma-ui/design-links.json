@@ -9,7 +9,59 @@
         "frameId": "235-1691",
         "notes": "Email + Password login form - Desktop version",
         "extracted": true,
-        "extractedDate": "2025-01-24"
+        "extractedDate": "2025-01-24",
+        "components": {
+          "overlay": {
+            "name": "Form Overlay Background",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1695&m=dev",
+            "nodeId": "235-1695"
+          },
+          "logo": {
+            "name": "Xcel Logo",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1697&m=dev",
+            "nodeId": "235-1697"
+          },
+          "title": {
+            "name": "Nice to see you again",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1701&m=dev",
+            "nodeId": "235-1701"
+          },
+          "loginLabel": {
+            "name": "Login Label",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1707&m=dev",
+            "nodeId": "235-1707"
+          },
+          "emailInput": {
+            "name": "Email/Phone Input",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1710&m=dev",
+            "nodeId": "235-1710"
+          },
+          "passwordInput": {
+            "name": "Password Input",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1741&m=dev",
+            "nodeId": "235-1741"
+          },
+          "loginButton": {
+            "name": "Login Button",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1776&m=dev",
+            "nodeId": "235-1776"
+          },
+          "toggleSwitch": {
+            "name": "Remember Me Toggle",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1770&m=dev",
+            "nodeId": "235-1770"
+          },
+          "rememberMe": {
+            "name": "Remember Me Text",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1774&m=dev",
+            "nodeId": "235-1774"
+          },
+          "forgotPassword": {
+            "name": "Forgot Password Text",
+            "link": "https://www.figma.com/design/oBIxTiUIv9YbfdsfFdIzig/XCEL-PPF?node-id=235-1775&m=dev",
+            "nodeId": "235-1775"
+          }
+        }
       },
       "forgotPassword": {
         "name": "Forgot Password",
