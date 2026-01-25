@@ -8,8 +8,6 @@ const ProfileSetup = () => {
   const { user, refreshUserData, profile } = useAuth()
   const navigate = useNavigate()
   
-  // 🧪 DEBUG LOG
-  console.log('📄 ProfileSetup: Rendering', { userId: user?.id, profile: profile?.id, is_first_login: profile?.is_first_login })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [formData, setFormData] = useState({

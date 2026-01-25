@@ -181,22 +181,25 @@ const Login = () => {
                 {/* Remember Me & Forgot Password (235-1770, 235-1774, 235-1775) */}
                 <div className="flex gap-4 items-center justify-between w-full">
                   <div className="flex flex-1 gap-2 items-center min-w-0">
-                    <div className="h-5 overflow-hidden relative w-10 flex-shrink-0" data-node-id="235:1770">
-                      <div className="absolute h-5 left-0 top-0 w-10">
+                    <div className="h-5 overflow-hidden relative w-10 flex-shrink-0 cursor-pointer" data-node-id="235:1770" onClick={() => !loading && setRememberMe(!rememberMe)}>
+                      <div className="absolute h-5 left-0 top-0 w-10 pointer-events-none">
                         <div className="absolute bg-[#F2F2F2] border-[#E5E5E5] border-[0.5px] border-solid inset-0 rounded-[36.5px]" />
                       </div>
                       <button
                         type="button"
-                        onClick={() => setRememberMe(!rememberMe)}
-                        className={`absolute left-0 w-5 h-5 top-0 transition-all duration-200 ${
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setRememberMe(!rememberMe)
+                        }}
+                        className={`absolute left-0 w-5 h-5 top-0 transition-all duration-200 z-10 ${
                           rememberMe ? 'translate-x-5' : 'translate-x-0'
                         }`}
                         disabled={loading}
                       >
-                        <div className="absolute bg-white inset-[10%] rounded-[12px] shadow-[1px_1px_2px_-1px_rgba(51,51,51,0.3)]" />
+                        <div className="absolute bg-white inset-[10%] rounded-[12px] shadow-[1px_1px_2px_-1px_rgba(51,51,51,0.3)] pointer-events-none" />
                       </button>
                     </div>
-                    <p className="font-['SF_Pro_Display',sans-serif] leading-[20px] text-[12px] text-white tracking-[0.3px] whitespace-nowrap" data-node-id="235:1774">
+                    <p className="font-['SF_Pro_Display',sans-serif] leading-[20px] text-[12px] text-white tracking-[0.3px] whitespace-nowrap cursor-pointer" data-node-id="235:1774" onClick={() => !loading && setRememberMe(!rememberMe)}>
                       Remember me
                     </p>
                   </div>

@@ -8,8 +8,6 @@ const CompanySetup = () => {
   const { user, refreshUserData, profile, roles } = useAuth()
   const navigate = useNavigate()
   
-  // 🧪 DEBUG LOG
-  console.log('📄 CompanySetup: Rendering', { userId: user?.id, profile: profile?.id, roles, company_id: profile?.company_id })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [formData, setFormData] = useState({

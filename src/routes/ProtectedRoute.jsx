@@ -6,21 +6,6 @@ export const ProtectedRoute = ({ children, requiredRole, allowedRoles }) => {
   const { user, profile, roles, loading } = useAuth()
   const location = useLocation()
 
-  // 🧪 DEBUG LOG (TEMPORARY - Remove after testing)
-  console.log('ProtectedRoute:', { 
-    loading, 
-    user: user?.id, 
-    profile: profile ? {
-      id: profile.id,
-      is_first_login: profile.is_first_login,
-      company_id: profile.company_id,
-      email: profile.email
-    } : null, 
-    roles,
-    requiredRole,
-    allowedRoles
-  })
-
   // ✅ 1️⃣ ALWAYS CHECK LOADING FIRST (CRITICAL ORDER)
   if (loading) {
     return (
@@ -41,7 +26,6 @@ export const ProtectedRoute = ({ children, requiredRole, allowedRoles }) => {
   const isSetupPage = location.pathname === '/profile-setup' || location.pathname === '/company-setup'
   
   if (!isSetupPage && profile?.is_first_login === true) {
-    console.log('🔄 ProtectedRoute: Redirecting to profile-setup (is_first_login=true)')
     return <Navigate to="/profile-setup" replace />
   }
 
@@ -54,22 +38,17 @@ export const ProtectedRoute = ({ children, requiredRole, allowedRoles }) => {
     (roles.includes('super_admin') || roles.includes('admin')) &&
     !profile?.company_id
   ) {
-    console.log('🔄 ProtectedRoute: Redirecting to company-setup (admin without company)')
     return <Navigate to="/company-setup" replace />
   }
 
   // Check role-based access
   if (requiredRole && !hasRole(roles, requiredRole)) {
-    console.log('🔄 ProtectedRoute: Redirecting to dashboard (missing required role)')
     return <Navigate to="/dashboard" replace />
   }
 
   if (allowedRoles && !hasAnyRole(roles, allowedRoles)) {
-    console.log('🔄 ProtectedRoute: Redirecting to dashboard (not in allowed roles)')
     return <Navigate to="/dashboard" replace />
   }
-
-  console.log('✅ ProtectedRoute: Rendering children')
 
   // ✅ 4️⃣ RENDER PROTECTED CONTENT
   return children

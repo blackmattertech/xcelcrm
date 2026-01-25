@@ -4,19 +4,7 @@ import { supabase } from '../../services/supabase'
 import { Users, FileText, TrendingUp, DollarSign } from 'lucide-react'
 
 const Dashboard = () => {
-  // 🧪 DEBUG LOG - Component mounted
-  console.log('📊 Dashboard: Component mounted/rendering')
-  
   const { profile, company, roles, loading: authLoading, user } = useAuth()
-
-  // 🧪 DEBUG LOG (TEMPORARY - Remove after testing)
-  console.log('Dashboard render:', { 
-    authLoading, 
-    user: user?.id, 
-    profile: profile?.id, 
-    company: company?.id,
-    roles 
-  })
   const [stats, setStats] = useState({
     totalLeads: 0,
     newLeads: 0,

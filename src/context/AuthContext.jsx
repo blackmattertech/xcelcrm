@@ -135,30 +135,24 @@ export const AuthProvider = ({ children }) => {
 
     const initAuth = async () => {
       setLoading(true)
-      console.log('🔵 AuthContext: Initializing auth...')
 
       try {
         const { data: { session } } = await supabase.auth.getSession()
-        console.log('🔵 AuthContext: Session check:', { hasSession: !!session, userId: session?.user?.id })
 
         if (session?.user && mounted) {
           setUser(session.user)
-          console.log('🔵 AuthContext: User set, fetching profile in background...')
           // ✅ DON'T await - let profile/roles/company load in background
           // ✅ Pass email to avoid unnecessary getUser() call
           fetchUserProfile(session.user.id, session.user.email).catch(err => {
-            console.error('❌ AuthContext: Error fetching profile (non-blocking):', err)
+            console.error('Error fetching profile (non-blocking):', err)
           })
-        } else {
-          console.log('🔵 AuthContext: No session found')
         }
       } catch (error) {
-        console.error('❌ AuthContext: Error initializing auth:', error)
+        console.error('Error initializing auth:', error)
       } finally {
         // ✅ END AUTH LOADING IMMEDIATELY - don't wait for business data
         if (mounted) {
           setLoading(false)
-          console.log('🟢 AuthContext: Loading set to false (auth complete, business data loading in background)')
         }
       }
     }
@@ -171,25 +165,21 @@ export const AuthProvider = ({ children }) => {
     } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (!mounted) return
 
-      console.log('🔵 AuthContext: Auth state changed:', { event, hasSession: !!session, userId: session?.user?.id })
-
       if (session?.user) {
         setUser(session.user)
         // ✅ DON'T await - let profile/roles/company load in background
         // ✅ Pass email to avoid unnecessary getUser() call
         fetchUserProfile(session.user.id, session.user.email).catch(err => {
-          console.error('❌ AuthContext: Error fetching profile (non-blocking):', err)
+          console.error('Error fetching profile (non-blocking):', err)
         })
         // ✅ END AUTH LOADING IMMEDIATELY
         setLoading(false)
-        console.log('🟢 AuthContext: Auth state change - loading false (logged in, business data loading in background)')
       } else {
         setUser(null)
         setProfile(null)
         setRoles([])
         setCompany(null)
         setLoading(false)
-        console.log('🟢 AuthContext: Auth state change - loading false (logged out)')
       }
     })
 
@@ -212,9 +202,9 @@ export const AuthProvider = ({ children }) => {
         setUser(data.user)
         // ✅ DON'T await - let profile/roles/company load in background
         // ✅ Pass email to avoid unnecessary getUser() call
-        fetchUserProfile(data.user.id, data.user.email).catch(err => {
-          console.error('❌ AuthContext: Error fetching profile after sign in (non-blocking):', err)
-        })
+          fetchUserProfile(data.user.id, data.user.email).catch(err => {
+            console.error('Error fetching profile after sign in (non-blocking):', err)
+          })
       }
 
       return { data, error: null }

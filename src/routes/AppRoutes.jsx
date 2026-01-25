@@ -21,9 +21,6 @@ import Layout from '../components/layout/Layout'
 const AppRoutes = () => {
   const { user, loading, profile } = useAuth()
 
-  // 🧪 DEBUG LOG (TEMPORARY - Remove after testing)
-  console.log('AppRoutes render:', { loading, user: user?.id, profile: profile?.id, hasProfile: !!profile })
-
   // ✅ 1️⃣ Global loading gate
   if (loading) {
     return (
