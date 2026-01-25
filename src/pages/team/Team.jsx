@@ -88,23 +88,24 @@ const Team = () => {
   }
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-8">
+    <div className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 sm:mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Team Management</h1>
-          <p className="text-gray-600">Manage your team members and their roles</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Team Management</h1>
+          <p className="text-sm sm:text-base text-gray-600">Manage your team members and their roles</p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="btn-primary flex items-center gap-2"
+          className="btn-primary flex items-center gap-2 w-full sm:w-auto justify-center"
         >
           <Plus className="w-5 h-5" />
-          Add Member
+          <span className="hidden sm:inline">Add Member</span>
+          <span className="sm:hidden">Add</span>
         </button>
       </div>
 
-      {/* Team Members Table */}
-      <div className="card overflow-x-auto">
+      {/* Team Members Table - Desktop */}
+      <div className="hidden lg:block card overflow-x-auto">
         <table className="w-full">
           <thead>
             <tr className="border-b border-gray-200">
@@ -179,10 +180,69 @@ const Team = () => {
         </table>
       </div>
 
+      {/* Team Members - Mobile Cards */}
+      <div className="lg:hidden space-y-4">
+        {teamMembers.length === 0 ? (
+          <div className="card text-center py-8 text-gray-500">
+            No team members found. Add your first team member!
+          </div>
+        ) : (
+          teamMembers.map((member) => {
+            const userRole = member.user_roles?.[0]?.roles
+            return (
+              <div key={member.id} className="card">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-primary-600 font-medium text-lg">
+                      {member.full_name?.charAt(0) || member.email?.charAt(0) || 'U'}
+                    </span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-semibold text-gray-900 truncate">
+                      {member.full_name || 'N/A'}
+                    </h3>
+                    <p className="text-sm text-gray-600 truncate">{member.email}</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
+                    {userRole ? ROLE_DISPLAY_NAMES[userRole.name] || userRole.display_name : 'No Role'}
+                  </span>
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      member.is_active
+                        ? 'bg-green-100 text-green-800'
+                        : 'bg-red-100 text-red-800'
+                    }`}
+                  >
+                    {member.is_active ? 'Active' : 'Inactive'}
+                  </span>
+                </div>
+
+                <div className="flex justify-end pt-3 border-t border-gray-200">
+                  <button
+                    onClick={() => toggleUserStatus(member.id, member.is_active)}
+                    className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+                    title={member.is_active ? 'Deactivate' : 'Activate'}
+                  >
+                    {member.is_active ? (
+                      <UserX className="w-5 h-5" />
+                    ) : (
+                      <UserCheck className="w-5 h-5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            )
+          })
+        )}
+      </div>
+
       {/* Add Member Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg max-w-md w-full p-6">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+          <div className="bg-white rounded-lg max-w-md w-full p-4 sm:p-6 my-auto">
             <h2 className="text-xl font-bold text-gray-900 mb-4">Add Team Member</h2>
             <form onSubmit={handleAddUser} className="space-y-4">
               <div>

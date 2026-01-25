@@ -67,23 +67,24 @@ const Leads = () => {
   }
 
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+    <div className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 sm:mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Leads</h1>
-          <p className="text-gray-600">Manage and track your leads</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Leads</h1>
+          <p className="text-sm sm:text-base text-gray-600">Manage and track your leads</p>
         </div>
         {canEdit && (
-          <button className="btn-primary flex items-center gap-2">
+          <button className="btn-primary flex items-center gap-2 w-full sm:w-auto justify-center">
             <Plus className="w-5 h-5" />
-            Add Lead
+            <span className="hidden sm:inline">Add Lead</span>
+            <span className="sm:hidden">Add</span>
           </button>
         )}
       </div>
 
       {/* Filters */}
-      <div className="card mb-6">
-        <div className="flex flex-col sm:flex-row gap-4">
+      <div className="card mb-4 sm:mb-6">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
           {/* Search */}
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
