@@ -47,7 +47,7 @@ const Login = () => {
         <img 
           alt="Background" 
           className="absolute inset-0 w-full h-full object-cover pointer-events-none" 
-          src="http://localhost:3845/assets/ae6fd479f842ab5e940bfb85e9a4ebe75bfc963e.png"
+          src="/assets/login-background.png"
           onError={(e) => {
             e.target.style.display = 'none'
           }}
@@ -81,7 +81,7 @@ const Login = () => {
               <img 
                 alt="Xcel Logo" 
                 className="w-full h-full object-contain" 
-                src="http://localhost:3845/assets/9255b16f2574ebe6a6b51d0f6cbd284406aca422.png"
+                src="/assets/xcel-logo.png"
                 onError={(e) => {
                   e.target.style.display = 'none'
                   e.target.nextElementSibling?.classList.remove('hidden')
